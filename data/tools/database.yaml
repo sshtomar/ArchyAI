@@ -1,0 +1,327 @@
+- id: supabase
+  name: Supabase
+  tagline: Open-source Firebase alternative built on PostgreSQL.
+  description: >-
+    Supabase is an open-source backend-as-a-service platform that provides a
+    PostgreSQL database, real-time subscriptions, authentication, edge functions,
+    storage, and vector embeddings. It exposes a REST and GraphQL API automatically
+    from your database schema and offers a generous free tier for development and
+    small projects.
+  websiteUrl: https://supabase.com
+  docsUrl: https://supabase.com/docs
+  category: database
+  tags:
+    - postgresql
+    - baas
+    - real-time
+    - open-source
+    - react
+    - next.js
+    - svelte
+    - flutter
+    - typescript
+    - edge-functions
+    - vector
+  pricing:
+    model: freemium
+    tiers:
+      - name: Free
+        price: "$0/month"
+        limits: "500 MB database, 1 GB storage, 2 projects"
+      - name: Pro
+        price: "$25/month"
+        limits: "8 GB database, 100 GB storage"
+      - name: Team
+        price: "$599/month"
+      - name: Enterprise
+        price: Custom
+    estimatedMonthlyCost:
+      low: 0
+      mid: 25
+      high: 599
+  whenToUse:
+    - You want a managed PostgreSQL database with built-in auth, storage, and APIs
+    - You need real-time subscriptions and row-level security
+    - You prefer an open-source platform you can self-host if needed
+  whenNotToUse:
+    - You need a horizontally scalable NoSQL document database
+    - You want a serverless database with per-query pricing and zero cold starts
+    - Your workload requires a database engine other than PostgreSQL
+  bestFor:
+    - Full-stack applications needing a unified backend platform
+    - Projects that want Firebase-like convenience with PostgreSQL power
+    - Teams that value open-source and the option to self-host
+  limitations:
+    - Free tier limited to 2 projects and 500 MB of database storage
+    - Edge functions and real-time have their own quotas and limits
+    - Some advanced PostgreSQL extensions may not be available on the managed platform
+  alternatives:
+    - neon
+    - planetscale
+    - turso
+    - mongodb-atlas
+  complexity: easy
+  maturity: growing
+  openSource: true
+  selfHostable: true
+
+- id: planetscale
+  name: PlanetScale
+  tagline: Serverless MySQL platform with branching and zero-downtime schema changes.
+  description: >-
+    PlanetScale is a serverless MySQL-compatible database platform built on Vitess,
+    the technology that scales YouTube's databases. It offers non-blocking schema
+    changes, database branching for safe migrations, and horizontal sharding.
+    Note that PlanetScale removed its free tier in 2024 and now targets
+    production workloads with its Scaler plan as the entry point.
+  websiteUrl: https://planetscale.com
+  docsUrl: https://planetscale.com/docs
+  category: database
+  tags:
+    - mysql
+    - serverless
+    - vitess
+    - branching
+    - react
+    - next.js
+    - typescript
+    - prisma
+    - drizzle
+  pricing:
+    model: usage-based
+    tiers:
+      - name: Scaler
+        price: "$39/month"
+        limits: "10 GB storage, 1 billion row reads/month"
+      - name: Scaler Pro
+        price: "Starting at $99/month"
+        limits: "Configurable resources"
+      - name: Enterprise
+        price: Custom
+    estimatedMonthlyCost:
+      low: 39
+      mid: 99
+      high: 500
+  whenToUse:
+    - You need MySQL compatibility with non-blocking schema migrations
+    - Your application requires horizontal sharding at scale
+    - You want a database branching workflow similar to Git for safe schema changes
+  whenNotToUse:
+    - You need a free tier for hobby projects or prototyping
+    - You prefer PostgreSQL over MySQL
+    - You need features like foreign key constraints enforced at the database level
+  bestFor:
+    - Production MySQL workloads that need safe, reversible schema changes
+    - High-traffic applications requiring horizontal scalability via Vitess
+    - Teams that want a Git-like branching workflow for database migrations
+  limitations:
+    - No free tier available since 2024
+    - MySQL only — no PostgreSQL support
+    - Foreign key constraints are supported but were historically absent, and some advanced MySQL features have caveats
+  alternatives:
+    - supabase
+    - neon
+    - turso
+    - mongodb-atlas
+  complexity: medium
+  maturity: established
+  openSource: false
+  selfHostable: false
+
+- id: turso
+  name: Turso
+  tagline: Edge-hosted SQLite database built on libSQL.
+  description: >-
+    Turso is an edge-hosted database built on libSQL, an open-source fork of
+    SQLite. It replicates your database to locations close to your users for
+    ultra-low latency reads. Turso supports embedded replicas that sync to a
+    local SQLite file in your application, enabling zero-latency local reads
+    with cloud sync.
+  websiteUrl: https://turso.tech
+  docsUrl: https://docs.turso.tech
+  category: database
+  tags:
+    - sqlite
+    - libsql
+    - edge
+    - serverless
+    - open-source
+    - react
+    - next.js
+    - typescript
+    - drizzle
+    - embedded-replicas
+  pricing:
+    model: freemium
+    tiers:
+      - name: Starter
+        price: "$0/month"
+        limits: "9 GB storage, 500 databases, 25 billion row reads/month"
+      - name: Scaler
+        price: "$29/month"
+        limits: "24 GB storage, 10,000 databases"
+      - name: Pro
+        price: "$99/month"
+        limits: "50 GB storage, 50,000 databases"
+      - name: Enterprise
+        price: Custom
+    estimatedMonthlyCost:
+      low: 0
+      mid: 29
+      high: 99
+  whenToUse:
+    - You want edge-replicated data for low-latency reads worldwide
+    - You prefer SQLite semantics and want embedded local replicas in your app
+    - You need a per-tenant database architecture with thousands of databases
+  whenNotToUse:
+    - You need complex relational queries, joins, or stored procedures beyond SQLite's capabilities
+    - Your workload is write-heavy and requires strong multi-region write consistency
+    - You need a full-featured relational database with PostgreSQL or MySQL compatibility
+  bestFor:
+    - Edge-first applications that need data close to users globally
+    - Multi-tenant SaaS with per-tenant database isolation
+    - Read-heavy workloads that benefit from embedded local SQLite replicas
+  limitations:
+    - Based on SQLite, so it lacks some advanced RDBMS features like stored procedures
+    - Write throughput is limited compared to traditional client-server databases
+    - Ecosystem and tooling are newer compared to PostgreSQL or MySQL
+  alternatives:
+    - supabase
+    - neon
+    - planetscale
+    - mongodb-atlas
+  complexity: easy
+  maturity: growing
+  openSource: true
+  selfHostable: true
+
+- id: neon
+  name: Neon
+  tagline: Serverless PostgreSQL with branching and scale-to-zero.
+  description: >-
+    Neon is a serverless PostgreSQL platform that separates storage and compute,
+    enabling instant database branching, autoscaling, and scale-to-zero.
+    It provides a fully managed PostgreSQL experience with features like
+    point-in-time restore, database branching for development and CI, and a
+    generous free tier for development.
+  websiteUrl: https://neon.tech
+  docsUrl: https://neon.tech/docs
+  category: database
+  tags:
+    - postgresql
+    - serverless
+    - branching
+    - scale-to-zero
+    - react
+    - next.js
+    - typescript
+    - prisma
+    - drizzle
+  pricing:
+    model: freemium
+    tiers:
+      - name: Free
+        price: "$0/month"
+        limits: "0.5 GiB storage, 1 project, 10 branches"
+      - name: Launch
+        price: "$19/month"
+        limits: "10 GiB storage, 100 branches"
+      - name: Scale
+        price: "$69/month"
+        limits: "50 GiB storage, 500 branches, read replicas"
+      - name: Enterprise
+        price: Custom
+    estimatedMonthlyCost:
+      low: 0
+      mid: 19
+      high: 69
+  whenToUse:
+    - You want serverless PostgreSQL that scales to zero when idle
+    - You need database branching for development, testing, and CI pipelines
+    - You want fully managed PostgreSQL without managing infrastructure
+  whenNotToUse:
+    - You need an always-on database with no cold start latency
+    - You want a full backend platform with auth, storage, and real-time built in
+    - You require a non-PostgreSQL database engine
+  bestFor:
+    - Development and staging environments that benefit from branching and scale-to-zero
+    - Serverless applications on Vercel or Cloudflare that need PostgreSQL
+    - Cost-conscious teams who want to avoid paying for idle database compute
+  limitations:
+    - Scale-to-zero introduces cold start latency on first connection
+    - Free tier has limited storage and only one project
+    - Fewer built-in platform features compared to Supabase (no auth, storage, or edge functions)
+  alternatives:
+    - supabase
+    - planetscale
+    - turso
+    - mongodb-atlas
+  complexity: easy
+  maturity: growing
+  openSource: true
+  selfHostable: false
+
+- id: mongodb-atlas
+  name: MongoDB Atlas
+  tagline: Fully managed cloud document database service.
+  description: >-
+    MongoDB Atlas is the official managed cloud service for MongoDB, providing
+    a fully managed document database with automated backups, scaling, and
+    global distribution. It supports the flexible document model, full-text
+    search via Atlas Search, vector search for AI applications, and real-time
+    triggers via Atlas App Services.
+  websiteUrl: https://www.mongodb.com/atlas
+  docsUrl: https://www.mongodb.com/docs/atlas
+  category: database
+  tags:
+    - mongodb
+    - nosql
+    - document-database
+    - cloud
+    - react
+    - next.js
+    - node
+    - python
+    - typescript
+    - vector-search
+  pricing:
+    model: freemium
+    tiers:
+      - name: Free (M0)
+        price: "$0/month"
+        limits: "512 MB storage, shared cluster"
+      - name: Serverless
+        price: Usage-based
+        limits: "Pay per operation and storage"
+      - name: Dedicated (M10+)
+        price: "Starting at ~$57/month"
+        limits: "Dedicated resources, configurable"
+    estimatedMonthlyCost:
+      low: 0
+      mid: 57
+      high: 500
+  whenToUse:
+    - Your data model is naturally document-oriented with flexible schemas
+    - You need full-text search and vector search integrated with your database
+    - You want a globally distributed database with multi-region deployments
+  whenNotToUse:
+    - Your application relies heavily on complex relational joins and transactions
+    - You want a SQL-based database for strong relational integrity
+    - You prefer open-source self-hosted solutions without vendor tie-in
+  bestFor:
+    - Applications with flexible, evolving schemas that fit the document model
+    - Full-stack JavaScript/TypeScript apps using the MongoDB ecosystem
+    - Projects needing integrated full-text search and vector search capabilities
+  limitations:
+    - Not ideal for highly relational data with complex joins
+    - Costs can increase significantly with large datasets and dedicated clusters
+    - Vendor lock-in to MongoDB's query language and data model
+  alternatives:
+    - supabase
+    - planetscale
+    - neon
+    - turso
+  complexity: medium
+  maturity: established
+  openSource: false
+  selfHostable: false

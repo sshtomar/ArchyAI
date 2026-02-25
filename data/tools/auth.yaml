@@ -1,0 +1,312 @@
+- id: clerk
+  name: Clerk
+  tagline: Drop-in authentication and user management for modern apps.
+  description: >-
+    Clerk provides embeddable UIs, flexible APIs, and admin dashboards to
+    authenticate and manage users. It supports social login, multi-factor
+    authentication, organizations, and session management out of the box.
+    Clerk is designed to integrate seamlessly with React, Next.js, and other
+    modern frontend frameworks.
+  websiteUrl: https://clerk.com
+  docsUrl: https://clerk.com/docs
+  category: auth
+  tags:
+    - auth
+    - user-management
+    - react
+    - next.js
+    - remix
+    - svelte
+    - expo
+    - javascript
+    - typescript
+  pricing:
+    model: freemium
+    tiers:
+      - name: Free
+        price: "$0/month"
+        limits: "10,000 monthly active users"
+      - name: Pro
+        price: "$25/month"
+        limits: "10,000 MAUs included, $0.02 per additional MAU"
+      - name: Enterprise
+        price: Custom
+    estimatedMonthlyCost:
+      low: 0
+      mid: 25
+      high: 500
+  whenToUse:
+    - You need a polished, pre-built authentication UI with minimal setup
+    - Your app requires organization and multi-tenant user management
+    - You want social login, MFA, and session management without building them yourself
+  whenNotToUse:
+    - You need full control over the authentication backend and data storage
+    - You are building a project with very tight budget constraints at scale
+    - You need to self-host the entire auth stack for compliance reasons
+  bestFor:
+    - SaaS applications with team and organization features
+    - Next.js and React apps needing fast auth integration
+    - Projects that value developer experience and pre-built UI components
+  limitations:
+    - Vendor lock-in with no self-hosting option
+    - Costs can grow significantly at high MAU counts
+    - Limited customization of the underlying auth logic compared to self-hosted solutions
+  alternatives:
+    - supabase-auth
+    - better-auth
+    - auth0
+    - lucia
+  complexity: easy
+  maturity: growing
+  openSource: false
+  selfHostable: false
+
+- id: supabase-auth
+  name: Supabase Auth
+  tagline: Open-source auth built on top of PostgreSQL and GoTrue.
+  description: >-
+    Supabase Auth is the authentication module of the Supabase platform, built
+    on the open-source GoTrue server. It provides email/password login, magic
+    links, social OAuth providers, and row-level security integration with your
+    Postgres database. It works as part of the broader Supabase ecosystem or as
+    a standalone auth solution.
+  websiteUrl: https://supabase.com/auth
+  docsUrl: https://supabase.com/docs/guides/auth
+  category: auth
+  tags:
+    - auth
+    - open-source
+    - postgresql
+    - react
+    - next.js
+    - svelte
+    - flutter
+    - javascript
+    - typescript
+  pricing:
+    model: freemium
+    tiers:
+      - name: Free
+        price: "$0/month"
+        limits: "50,000 monthly active users"
+      - name: Pro
+        price: "$25/month"
+        limits: "100,000 MAUs included, then $0.00325 per MAU"
+      - name: Team
+        price: "$599/month"
+      - name: Enterprise
+        price: Custom
+    estimatedMonthlyCost:
+      low: 0
+      mid: 25
+      high: 599
+  whenToUse:
+    - You are already using Supabase for your database and want integrated auth
+    - You want a generous free tier with high MAU limits
+    - You need row-level security policies tied directly to auth
+  whenNotToUse:
+    - You need a standalone auth service completely decoupled from a database provider
+    - You require advanced organization and team management features out of the box
+    - You want pre-built, highly polished UI components for auth flows
+  bestFor:
+    - Full-stack apps already in the Supabase ecosystem
+    - Projects that need tight integration between auth and database RLS
+    - Budget-conscious teams that need a high free-tier MAU limit
+  limitations:
+    - Auth is tightly coupled to the Supabase platform for the best experience
+    - Pre-built UI components are less polished than dedicated auth providers
+    - Advanced features like organizations require additional custom work
+  alternatives:
+    - clerk
+    - better-auth
+    - auth0
+    - lucia
+  complexity: easy
+  maturity: growing
+  openSource: true
+  selfHostable: true
+
+- id: better-auth
+  name: Better Auth
+  tagline: Framework-agnostic, open-source TypeScript authentication library.
+  description: >-
+    Better Auth is a modern, open-source authentication library for TypeScript
+    applications. It provides a comprehensive set of features including email/password,
+    social login, two-factor authentication, and session management with a plugin
+    system for extensibility. It runs on your own server and stores data in your
+    own database, giving you full control over user data.
+  websiteUrl: https://www.better-auth.com
+  docsUrl: https://www.better-auth.com/docs
+  category: auth
+  tags:
+    - auth
+    - open-source
+    - typescript
+    - next.js
+    - nuxt
+    - svelte
+    - react
+    - self-hosted
+  pricing:
+    model: open-source
+    tiers:
+      - name: Open Source
+        price: "$0"
+        limits: "Unlimited, self-hosted"
+    estimatedMonthlyCost:
+      low: 0
+      mid: 0
+      high: 0
+  whenToUse:
+    - You want full ownership of your auth data with no vendor dependency
+    - You need a flexible plugin-based auth system in TypeScript
+    - You prefer a library approach over a managed service
+  whenNotToUse:
+    - You want a fully managed solution with zero backend setup
+    - You need pre-built, drop-in UI components for sign-in flows
+    - You do not want to manage auth infrastructure yourself
+  bestFor:
+    - TypeScript developers who want self-hosted auth with full control
+    - Projects requiring a plugin-based, extensible auth architecture
+    - Teams that want to avoid vendor lock-in for authentication
+  limitations:
+    - Requires you to manage your own server and database for auth
+    - Smaller community and ecosystem compared to established providers
+    - No managed dashboard or admin panel included
+  alternatives:
+    - lucia
+    - clerk
+    - supabase-auth
+    - auth0
+  complexity: medium
+  maturity: emerging
+  openSource: true
+  selfHostable: true
+
+- id: auth0
+  name: Auth0
+  tagline: Enterprise-grade identity platform by Okta.
+  description: >-
+    Auth0, now part of Okta, is a mature identity platform supporting
+    authentication, authorization, and user management at enterprise scale.
+    It offers Universal Login, social connections, MFA, RBAC, and extensive
+    compliance certifications. Auth0 supports a wide range of languages,
+    frameworks, and identity standards including SAML, OIDC, and OAuth 2.0.
+  websiteUrl: https://auth0.com
+  docsUrl: https://auth0.com/docs
+  category: auth
+  tags:
+    - auth
+    - enterprise
+    - saml
+    - oidc
+    - oauth
+    - react
+    - next.js
+    - angular
+    - vue
+    - python
+    - java
+    - dotnet
+  pricing:
+    model: freemium
+    tiers:
+      - name: Free
+        price: "$0/month"
+        limits: "25,000 monthly active users"
+      - name: Essentials
+        price: "$35/month"
+        limits: "500 MAUs included"
+      - name: Professional
+        price: "$240/month"
+        limits: "500 MAUs included, custom domains, MFA"
+      - name: Enterprise
+        price: Custom
+    estimatedMonthlyCost:
+      low: 0
+      mid: 240
+      high: 2000
+  whenToUse:
+    - Your organization requires enterprise compliance certifications (SOC2, HIPAA)
+    - You need SAML, OIDC, or LDAP integration for B2B use cases
+    - You want a battle-tested identity platform with extensive documentation
+  whenNotToUse:
+    - You are a small project and want a simple, low-cost auth setup
+    - You need transparent, predictable pricing at scale
+    - You want a lightweight library rather than a full identity platform
+  bestFor:
+    - Enterprise and B2B applications requiring compliance and SSO
+    - Organizations needing SAML and LDAP federation
+    - Large-scale apps that need a proven, mature identity provider
+  limitations:
+    - Pricing can be confusing and expensive beyond the free tier
+    - The platform can feel heavyweight for simple applications
+    - Migration away from Auth0 can be complex due to deep integration
+  alternatives:
+    - clerk
+    - supabase-auth
+    - better-auth
+    - lucia
+  complexity: medium
+  maturity: established
+  openSource: false
+  selfHostable: false
+
+- id: lucia
+  name: Lucia
+  tagline: Lightweight, session-based auth library for TypeScript.
+  description: >-
+    Lucia is a minimal, open-source authentication library focused on session
+    management for TypeScript and JavaScript applications. It provides the core
+    building blocks for auth — session creation, validation, and invalidation —
+    while leaving the choice of database adapter, OAuth provider, and UI entirely
+    to the developer. Note that Lucia v3 has been deprecated in favor of a guide-based
+    approach, but its patterns remain widely used.
+  websiteUrl: https://lucia-auth.com
+  docsUrl: https://lucia-auth.com
+  category: auth
+  tags:
+    - auth
+    - open-source
+    - typescript
+    - javascript
+    - next.js
+    - svelte
+    - astro
+    - minimal
+    - self-hosted
+  pricing:
+    model: open-source
+    tiers:
+      - name: Open Source
+        price: "$0"
+        limits: "Unlimited, self-hosted"
+    estimatedMonthlyCost:
+      low: 0
+      mid: 0
+      high: 0
+  whenToUse:
+    - You want a minimal auth foundation and prefer to build custom flows on top
+    - You need complete control over session management and storage
+    - You value simplicity and want to understand every part of your auth stack
+  whenNotToUse:
+    - You want a turnkey auth solution with pre-built UI and managed services
+    - You need enterprise features like SAML, LDAP, or organization management
+    - You prefer an actively maintained library with long-term support guarantees
+  bestFor:
+    - Developers who want educational, transparent auth they fully understand
+    - Small to medium projects where minimal dependencies are preferred
+    - TypeScript apps that need lightweight session-based authentication
+  limitations:
+    - Lucia v3 has been deprecated; the project now provides patterns and guides rather than a maintained library
+    - No pre-built UI components or managed dashboard
+    - Requires significant custom work for advanced features like MFA or organizations
+  alternatives:
+    - better-auth
+    - clerk
+    - supabase-auth
+    - auth0
+  complexity: medium
+  maturity: growing
+  openSource: true
+  selfHostable: true
