@@ -2,56 +2,62 @@
   name: Vercel
   tagline: Frontend cloud platform optimized for Next.js and modern frameworks.
   description: >-
-    Vercel is a cloud platform for frontend developers that provides instant
-    deployments, edge functions, serverless functions, and a global CDN. It is
-    the company behind Next.js and offers first-class support for it, along with
-    support for many other frameworks. Vercel integrates tightly with Git for
-    preview deployments on every pull request.
+    Vercel is a cloud platform providing a global edge network, serverless
+    functions, automatic CI/CD from Git, and image optimization. First-class
+    support for Next.js (they created it) plus SvelteKit, Nuxt, Remix, Astro,
+    and more. Includes DDoS mitigation, WAF, preview deployments per PR,
+    and Web Analytics. Hobby tier is free but non-commercial only.
   websiteUrl: https://vercel.com
   docsUrl: https://vercel.com/docs
   category: hosting
   tags:
     - hosting
-    - serverless
     - edge
+    - serverless
     - cdn
     - next.js
-    - react
     - svelte
     - nuxt
+    - remix
     - astro
+    - react
     - typescript
+    - node
+    - python
+    - go
+    - ruby
   pricing:
     model: freemium
     tiers:
       - name: Hobby
         price: "$0/month"
-        limits: "Personal, non-commercial use"
+        limits: "Non-commercial only, 1 dev, 100 GB bandwidth, 1M edge requests"
       - name: Pro
-        price: "$20/month per member"
-        limits: "Commercial use, more bandwidth and build minutes"
+        price: "$20/user/month"
+        limits: "1 TB bandwidth, 10M edge requests, $20 usage credit included"
       - name: Enterprise
         price: Custom
+        limits: "99.99% SLA, multi-region, managed WAF, SCIM"
     estimatedMonthlyCost:
       low: 0
       mid: 20
-      high: 500
+      high: 150
   whenToUse:
-    - You are deploying a Next.js application and want the best integration
-    - You want automatic preview deployments for every Git branch and PR
-    - You need a globally distributed edge network with serverless functions
+    - You are building with Next.js and want the best-optimized deployment platform
+    - You need a global edge network with automatic CDN, preview deploys, and image optimization
+    - You want zero-config Git-based CI/CD with instant rollbacks
   whenNotToUse:
-    - You need to run long-running processes, background workers, or WebSocket servers
-    - You want to deploy Docker containers or non-web workloads
-    - You need predictable pricing for high-traffic applications
+    - You need Docker containers, background workers, or long-running processes
+    - You need WebSocket support (not available on Vercel)
+    - Your hobby project needs to be commercial (free tier is non-commercial only)
   bestFor:
-    - Next.js applications and static sites with serverless API routes
-    - Frontend teams that want Git-integrated preview deployments
-    - Jamstack and edge-first web applications
+    - Next.js applications wanting the most optimized hosting experience
+    - Frontend-heavy projects needing global edge delivery
+    - Teams wanting preview deployments per pull request with zero config
   limitations:
-    - Hobby tier is restricted to personal, non-commercial use
-    - Serverless function execution has timeout limits (10s on Hobby, 60s on Pro)
-    - Not suitable for persistent servers, Docker containers, or background jobs
+    - No WebSocket support on the platform
+    - No Docker container support — serverless/edge functions only
+    - Hobby plan strictly non-commercial; no persistent storage (ephemeral filesystem)
   alternatives:
     - railway
     - fly-io
@@ -64,13 +70,13 @@
 
 - id: railway
   name: Railway
-  tagline: Deploy anything with zero configuration from your repo.
+  tagline: Deploy apps and databases with usage-based pricing.
   description: >-
-    Railway is a cloud platform that lets you deploy applications, databases,
-    and services directly from a GitHub repository with minimal configuration.
-    It supports Docker, Node.js, Python, Go, Rust, and many other runtimes.
-    Railway provides managed PostgreSQL, MySQL, Redis, and MongoDB instances
-    alongside your application deployments.
+    Railway is a cloud platform for deploying applications, databases, and
+    services from GitHub with minimal configuration. Supports auto-detection
+    via Nixpacks or Dockerfile. One-click PostgreSQL, MySQL, MongoDB, and Redis.
+    Usage-based pricing with included credits on each plan. No permanent free
+    tier — trial gives $5 one-time credit.
   websiteUrl: https://railway.app
   docsUrl: https://docs.railway.app
   category: hosting
@@ -82,6 +88,9 @@
     - python
     - go
     - rust
+    - java
+    - php
+    - elixir
     - postgresql
     - redis
     - typescript
@@ -91,13 +100,13 @@
     tiers:
       - name: Trial
         price: "$0"
-        limits: "$5 one-time credit, no recurring free tier"
+        limits: "One-time $5 credit, 30-day expiry, no recurring free tier"
       - name: Hobby
         price: "$5/month"
-        limits: "$5 included usage, then pay as you go"
+        limits: "$5 usage credit included, up to 48 vCPU/48 GB RAM, 5 GB volumes"
       - name: Pro
-        price: "$20/month per member"
-        limits: "Usage-based with higher limits"
+        price: "$20/month"
+        limits: "$20 usage credit included, 1 TB volumes, multi-region, priority support"
       - name: Enterprise
         price: Custom
     estimatedMonthlyCost:
@@ -105,21 +114,21 @@
       mid: 20
       high: 200
   whenToUse:
-    - You want to deploy full-stack apps with databases in a single platform
-    - You need to run Docker containers, background workers, or cron jobs
+    - You want to deploy full-stack apps with co-located databases in a single platform
+    - You need Docker containers, background workers, or cron jobs alongside web services
     - You want simple usage-based pricing without managing infrastructure
   whenNotToUse:
-    - You need a free tier for long-term hobby projects
+    - You need a permanent free tier for hobby projects (only trial credit available)
     - You want a platform specifically optimized for frontend/edge deployments
-    - You need global edge distribution for static assets
+    - You need a global edge network for static assets and CDN
   bestFor:
     - Full-stack applications with co-located databases and services
     - Side projects and startups that want Heroku-like simplicity
-    - Teams deploying Docker-based microservices with minimal DevOps
+    - Teams deploying Docker-based workloads with minimal DevOps
   limitations:
-    - No persistent free tier beyond the initial trial credit
-    - Less global edge presence compared to Vercel or Cloudflare
-    - Resource limits on the Hobby plan may restrict production workloads
+    - No permanent free tier — $5 trial credit expires after 30 days
+    - Single region on Hobby plan (multi-region requires Pro)
+    - Database pricing can be higher than dedicated database providers
   alternatives:
     - vercel
     - fly-io
@@ -132,13 +141,13 @@
 
 - id: fly-io
   name: Fly.io
-  tagline: Deploy app servers close to your users worldwide.
+  tagline: Deploy app servers close to your users in 35+ global regions.
   description: >-
-    Fly.io runs your applications as micro-VMs on hardware in cities around the
-    world, placing your backend close to users for low-latency performance. It
-    supports Docker containers, has built-in support for persistent volumes,
-    private networking, and managed PostgreSQL and Redis. Fly.io is well-suited
-    for applications that need global distribution beyond just static assets.
+    Fly.io runs applications as Firecracker micro-VMs on hardware in 35+ cities
+    worldwide. Docker-first with anycast networking for automatic request routing
+    to the nearest region. Supports managed Postgres, Redis, auto-stop/auto-start,
+    GPU machines, and Fly Kubernetes. No permanent free tier for new users —
+    trial credits only.
   websiteUrl: https://fly.io
   docsUrl: https://fly.io/docs
   category: hosting
@@ -153,47 +162,48 @@
     - go
     - rust
     - python
+    - rails
     - postgresql
     - redis
+    - gpu
   pricing:
     model: usage-based
     tiers:
-      - name: Hobby
-        price: "$0/month"
-        limits: "Up to 3 shared-cpu VMs, 3 GB persistent volumes"
-      - name: Launch
-        price: "$29/month"
-        limits: "More included resources, email support"
-      - name: Scale
-        price: "$199/month"
-        limits: "Dedicated support, compliance features"
+      - name: Pay-as-you-go
+        price: "From ~$2/month"
+        limits: "Shared-cpu-1x 256 MB starting at $2.02/month"
+      - name: Managed Postgres
+        price: "From $38/month"
+        limits: "Shared-2x, 1 GB storage"
+      - name: Support Plans
+        price: "$29-$2,500/month"
     estimatedMonthlyCost:
-      low: 0
+      low: 2
       mid: 29
       high: 199
   whenToUse:
-    - You need your application servers deployed globally close to users
+    - You need application servers deployed globally close to users in 35+ regions
     - You want to run Docker containers with persistent volumes and private networking
-    - Your workload needs real servers with full Linux capabilities, not just serverless functions
+    - Your workload needs real servers with full Linux capabilities, not just serverless
   whenNotToUse:
     - You want a simple Git-push deployment for a Next.js frontend
     - You prefer a fully managed PaaS with zero infrastructure concepts
-    - You need a platform with a large ecosystem of one-click add-on services
+    - You need a permanent free tier (no free tier for new users)
   bestFor:
     - Globally distributed backend applications needing low-latency in multiple regions
-    - Elixir, Go, and Rust applications that benefit from lightweight VM deployment
+    - Elixir/Phoenix, Rails, Go, and Rust applications
     - Projects requiring persistent storage, WebSockets, and long-running processes
   limitations:
-    - More infrastructure concepts to learn compared to simpler PaaS platforms
-    - The deployment model (micro-VMs via Firecracker) has a learning curve
-    - Managed database offerings are less mature than dedicated database providers
+    - No permanent free tier for new users — trial credits only, credit card required
+    - Steeper learning curve than simpler PaaS (Docker knowledge required)
+    - Managed Postgres and Kubernetes are newer features still maturing
   alternatives:
     - vercel
     - railway
     - render
     - coolify
   complexity: medium
-  maturity: growing
+  maturity: established
   openSource: false
   selfHostable: false
 
@@ -201,11 +211,11 @@
   name: Render
   tagline: Unified cloud for web apps, APIs, databases, and cron jobs.
   description: >-
-    Render is a cloud platform that provides managed hosting for web services,
-    static sites, background workers, cron jobs, PostgreSQL databases, and Redis
-    instances. It offers a straightforward dashboard, automatic deployments from
-    Git, free TLS, and a free tier for static sites and web services. Render
-    positions itself as a modern alternative to Heroku.
+    Render is a cloud platform providing managed hosting for web services,
+    static sites, background workers, cron jobs, PostgreSQL, and Redis.
+    Automatic deployments from Git, free TLS, and a free tier for static
+    sites and web services (with spin-down). SOC 2 Type II and ISO 27001
+    certified. Positions itself as a modern Heroku alternative.
   websiteUrl: https://render.com
   docsUrl: https://docs.render.com
   category: hosting
@@ -217,6 +227,8 @@
     - python
     - go
     - rust
+    - elixir
+    - bun
     - postgresql
     - redis
     - next.js
@@ -226,42 +238,43 @@
     tiers:
       - name: Free
         price: "$0/month"
-        limits: "750 hours/month for web services, spins down after inactivity"
-      - name: Individual
-        price: "Starting at $7/month"
-        limits: "Per service, always-on instances"
-      - name: Team
-        price: "$19/month per member"
-        limits: "Team features, shared environments"
-      - name: Enterprise
-        price: Custom
+        limits: "512 MB RAM, 0.1 CPU, spins down after 15 min inactivity, 100 GB bandwidth"
+      - name: Starter
+        price: "$7/month"
+        limits: "512 MB RAM, 0.5 CPU, always-on"
+      - name: Standard
+        price: "$25/month"
+        limits: "2 GB RAM, 1 CPU"
+      - name: Pro
+        price: "$85/month"
+        limits: "4 GB RAM, 2 CPU"
     estimatedMonthlyCost:
       low: 0
-      mid: 19
-      high: 200
+      mid: 25
+      high: 85
   whenToUse:
-    - You want a Heroku-like experience with modern pricing and features
+    - You want a Heroku-like experience with modern pricing and compliance certs
     - You need to deploy web apps, workers, cron jobs, and databases on one platform
-    - You want a free tier that includes web services, not just static sites
+    - You want a free tier that includes web services (not just static sites)
   whenNotToUse:
     - You need global edge deployment in dozens of regions
     - You want the most optimized platform for Next.js specifically
-    - You need advanced networking, VPCs, or compliance certifications
+    - You cannot tolerate ~1 minute cold starts on the free tier spin-down
   bestFor:
     - Startups and small teams migrating from Heroku
     - Full-stack applications that need web services, workers, and databases together
-    - Projects that want straightforward pricing and a clean dashboard
+    - Projects wanting SOC 2 Type II and ISO 27001 compliance out of the box
   limitations:
-    - Free tier services spin down after 15 minutes of inactivity with cold start delays
-    - Fewer global regions compared to Fly.io or Vercel's edge network
-    - Auto-scaling capabilities are less sophisticated than some competitors
+    - Free tier spins down after 15 min inactivity with ~1 minute cold start
+    - Free Postgres database is deleted after 30 days
+    - Services with persistent disks cannot scale horizontally
   alternatives:
     - vercel
     - railway
     - fly-io
     - coolify
   complexity: easy
-  maturity: growing
+  maturity: established
   openSource: false
   selfHostable: false
 
@@ -269,11 +282,11 @@
   name: Coolify
   tagline: Open-source, self-hostable alternative to Heroku and Vercel.
   description: >-
-    Coolify is an open-source, self-hostable PaaS that lets you deploy
-    applications, databases, and services on your own servers. It supports
-    Docker-based deployments, automatic SSL, Git integration, and one-click
-    deployments of popular databases and tools. Coolify provides a Heroku-like
-    experience on infrastructure you own and control.
+    Coolify is an open-source PaaS that lets you deploy applications, databases,
+    and services on your own servers. 280+ one-click templates, Git integration,
+    automatic SSL, Docker and Docker Compose support. Provides a Heroku-like
+    experience on infrastructure you own. Still in beta (v4). Note: critical
+    security vulnerabilities were disclosed in January 2026.
   websiteUrl: https://coolify.io
   docsUrl: https://coolify.io/docs
   category: hosting
@@ -290,15 +303,16 @@
     - postgresql
     - redis
     - mysql
+    - mongodb
   pricing:
     model: open-source
     tiers:
       - name: Self-Hosted
         price: "$0"
-        limits: "Unlimited, bring your own server"
+        limits: "Unlimited, all features, bring your own server"
       - name: Cloud
-        price: "Starting at $5/month"
-        limits: "Managed by Coolify team, 2 servers"
+        price: "$5/month"
+        limits: "Managed by Coolify team, up to 2 servers, $3/additional server"
     estimatedMonthlyCost:
       low: 0
       mid: 5
@@ -306,19 +320,19 @@
   whenToUse:
     - You want full control over your hosting infrastructure with a modern UI
     - You prefer self-hosting to avoid vendor lock-in and reduce recurring costs
-    - You need to deploy on your own VPS or bare-metal servers
+    - You need to deploy on your own VPS or bare-metal servers (Hetzner, DigitalOcean)
   whenNotToUse:
     - You want a fully managed platform with zero server administration
     - You need a global edge network and CDN built into the platform
-    - You do not want to manage server updates, security patches, and backups yourself
+    - You require production-grade security without managing patches yourself
   bestFor:
-    - Developers and teams who want to self-host with a modern deployment UI
-    - Cost-conscious projects running on VPS providers like Hetzner or DigitalOcean
-    - Organizations that require data sovereignty and full infrastructure control
+    - Developers who want to self-host with a modern deployment UI
+    - Cost-conscious projects running on cheap VPS providers
+    - Organizations requiring data sovereignty and full infrastructure control
   limitations:
-    - Requires managing your own server infrastructure, including security and updates
-    - No built-in global CDN or edge network
-    - Smaller community and fewer integrations compared to major cloud platforms
+    - Critical security vulnerabilities disclosed Jan 2026 (CVSS 9.4-10.0 including root SSH key exposure)
+    - Still in beta (v4.0.0-beta) — not production-ready for security-sensitive workloads
+    - No built-in CDN or edge network; scaling limited to Docker Swarm (no Kubernetes)
   alternatives:
     - vercel
     - railway

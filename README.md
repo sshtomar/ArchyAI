@@ -74,7 +74,7 @@ Archy includes a curated database of developer tools with structured metadata:
 
 | Category | Tools |
 |----------|-------|
-| Auth | Clerk, Supabase Auth, Better Auth, Auth0, Lucia |
+| Auth | Clerk, Supabase Auth, Better Auth, Auth0 |
 | Database | Supabase, PlanetScale, Turso, Neon, MongoDB Atlas |
 | Hosting | Vercel, Railway, Fly.io, Render, Coolify |
 | Payments | Stripe, Lemon Squeezy, Paddle |

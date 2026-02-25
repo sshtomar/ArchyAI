@@ -2,11 +2,11 @@
   name: Sentry
   tagline: Application monitoring and error tracking for developers.
   description: >-
-    Sentry is an application monitoring platform that provides real-time error
-    tracking, performance monitoring, session replay, and release health tracking.
-    It captures exceptions with full stack traces, source maps, and context,
-    helping developers identify and fix issues quickly. Sentry supports over
-    100 platforms and integrates with most popular frameworks and languages.
+    Sentry provides real-time error tracking, performance monitoring, session
+    replay, profiling, cron monitoring, uptime monitoring, and log management.
+    Captures exceptions with full stack traces, source maps, and breadcrumbs.
+    Supports 100+ platforms. Includes Seer AI for automated root cause analysis.
+    Open source under FSL license (converts to Apache 2.0 after 2 years).
   websiteUrl: https://sentry.io
   docsUrl: https://docs.sentry.io
   category: monitoring
@@ -15,6 +15,7 @@
     - error-tracking
     - performance
     - session-replay
+    - profiling
     - open-source
     - react
     - next.js
@@ -22,20 +23,30 @@
     - python
     - go
     - ruby
+    - java
+    - rust
+    - php
+    - dotnet
+    - swift
+    - kotlin
     - typescript
     - javascript
+    - django
+    - flask
+    - rails
+    - laravel
   pricing:
     model: freemium
     tiers:
       - name: Developer
         price: "$0/month"
-        limits: "1 user, 5K errors, 10K performance units, 500 replays"
+        limits: "1 user, 5K errors, 5M performance spans, 50 session replays"
       - name: Team
         price: "$26/month"
-        limits: "50K errors, 100K performance units, 500 replays"
+        limits: "Unlimited users, 50K errors, 5M spans, 50 replays"
       - name: Business
         price: "$80/month"
-        limits: "50K errors, 100K performance units, 500 replays, advanced features"
+        limits: "Unlimited users, 50K errors, 5M spans, 50 replays, advanced features"
       - name: Enterprise
         price: Custom
     estimatedMonthlyCost:
@@ -43,21 +54,21 @@
       mid: 26
       high: 80
   whenToUse:
-    - You need comprehensive error tracking with stack traces and source maps
-    - You want performance monitoring and session replay in one platform
-    - You need to track release health and regression detection across deployments
+    - You need comprehensive error tracking with stack traces, source maps, and context
+    - You want performance monitoring, session replay, and profiling in one platform
+    - You need release health tracking and regression detection across deployments
   whenNotToUse:
-    - You only need uptime monitoring and status pages
-    - You want a lightweight logging solution without the overhead of a full platform
+    - You only need uptime monitoring and status pages (use Better Stack instead)
+    - You want a lightweight event tracker without a full observability platform
     - You need infrastructure monitoring (servers, containers, network)
   bestFor:
     - Full-stack web applications needing error tracking with rich debugging context
-    - Teams that want to correlate errors, performance issues, and user sessions
-    - Projects that need release tracking and deployment-based regression detection
+    - Teams wanting to correlate errors, performance issues, and user sessions
+    - Projects needing release tracking and deployment-based regression detection
   limitations:
-    - Can become expensive at scale with high event volumes
-    - Free tier is limited to a single user
-    - The SDK can add bundle size and some performance overhead to client-side applications
+    - Free tier limited to 1 user (not usable for teams)
+    - Event-based pricing can get expensive at scale
+    - Self-hosted requires minimum 16 GB RAM + 16 GB swap; lacks Seer AI features
   alternatives:
     - betterstack
     - logsnag
@@ -70,12 +81,12 @@
   name: Better Stack
   tagline: Uptime monitoring, log management, and incident response in one platform.
   description: >-
-    Better Stack (formerly Better Uptime and Logtail) combines uptime monitoring,
-    log management, and incident response into a single platform. It provides
-    HTTP, TCP, and cron job monitoring with beautiful status pages, structured
-    log ingestion and querying, and on-call scheduling with alerting via SMS,
-    email, Slack, and phone calls. Better Stack focuses on operational monitoring
-    rather than application-level error tracking.
+    Better Stack combines uptime monitoring, log management, and incident
+    response into a single platform. Provides HTTP, TCP, and Playwright
+    browser-based monitoring with status pages, structured log ingestion,
+    on-call scheduling, and multi-channel alerting (SMS, phone, email, Slack).
+    SOC 2 Type II certified. Focuses on operational monitoring rather than
+    application-level error tracking.
   websiteUrl: https://betterstack.com
   docsUrl: https://betterstack.com/docs
   category: monitoring
@@ -86,46 +97,52 @@
     - incident-management
     - status-page
     - on-call
-    - react
-    - next.js
     - node
     - python
     - go
+    - ruby
+    - java
+    - php
+    - dotnet
+    - elixir
+    - rust
     - typescript
+    - kubernetes
+    - docker
   pricing:
     model: freemium
     tiers:
       - name: Free
         price: "$0/month"
-        limits: "10 monitors, 3-minute check frequency, 1 status page"
-      - name: Team
-        price: "$29/month"
-        limits: "Unlimited monitors, 30-second checks, on-call"
-      - name: Business
-        price: "$69/month"
-        limits: "Advanced integrations, SLA reporting"
+        limits: "10 monitors, 1 status page, 3 GB logs (3-day retention), 100K exceptions/mo"
+      - name: Telemetry Bundles
+        price: "From $25/month"
+        limits: "Nano bundle, 30-day retention"
+      - name: Responder License
+        price: "$29/month per responder"
+        limits: "SMS/phone alerts, on-call scheduling, escalation policies"
       - name: Enterprise
         price: Custom
     estimatedMonthlyCost:
       low: 0
       mid: 29
-      high: 69
+      high: 100
   whenToUse:
     - You need uptime monitoring with status pages and incident management in one tool
     - You want structured log management alongside your monitoring
     - You need on-call scheduling and multi-channel alerting for your team
   whenNotToUse:
     - You primarily need application-level error tracking with stack traces
-    - You want session replay and performance profiling
-    - You need deep APM (Application Performance Monitoring) features
+    - You want session replay, performance profiling, or APM features
+    - You need a self-hosted monitoring solution
   bestFor:
-    - Teams that need combined uptime monitoring, logging, and incident management
-    - Projects requiring public or private status pages with clean design
-    - DevOps teams that want on-call scheduling and escalation policies
+    - Teams needing combined uptime monitoring, logging, and incident management
+    - Projects requiring public or private status pages
+    - DevOps teams wanting on-call scheduling and escalation policies
   limitations:
-    - Does not provide application-level error tracking or stack trace analysis
-    - Log management pricing can increase with high ingestion volumes
-    - Fewer APM features compared to dedicated observability platforms like Datadog
+    - Free tier log retention only 3 days
+    - Per-responder pricing adds up with larger teams ($29/mo each)
+    - No application-level error tracking or stack trace analysis
   alternatives:
     - sentry
     - logsnag
@@ -138,11 +155,12 @@
   name: LogSnag
   tagline: Event tracking and product insights for modern applications.
   description: >-
-    LogSnag is an event tracking and notification platform designed for monitoring
-    business and product events in real time. It provides a timeline of events,
-    cross-platform push notifications, charts, insights, and user journey tracking.
-    LogSnag excels at making important product events (signups, purchases, errors)
-    visible to your team through a clean, real-time dashboard.
+    LogSnag is an event tracking and notification platform for monitoring
+    business and product events in real time. Provides a timeline of events,
+    push notifications (desktop, mobile, Slack, Discord), charts, funnels,
+    and user journey tracking. Best used as a complement to other monitoring
+    tools for tracking key business events (signups, purchases, deployments)
+    rather than as a standalone observability solution.
   websiteUrl: https://logsnag.com
   docsUrl: https://docs.logsnag.com
   category: monitoring
@@ -155,6 +173,8 @@
     - next.js
     - node
     - python
+    - vue
+    - deno
     - typescript
     - api
   pricing:
@@ -162,35 +182,36 @@
     tiers:
       - name: Free
         price: "$0/month"
-        limits: "1,000 events/month, 1 project"
-      - name: Pro
+        limits: "3 seats, 2,500 events/month"
+      - name: Sprout
         price: "$16/month"
-        limits: "25,000 events/month, unlimited projects"
-      - name: Team
-        price: "$48/month"
-        limits: "100,000 events/month, team features"
-      - name: Enterprise
-        price: Custom
+        limits: "Unlimited seats, 50,000 events/month"
+      - name: Seedling
+        price: "$33/month"
+        limits: "Unlimited seats, 150,000 events/month"
+      - name: Timber
+        price: "$66/month"
+        limits: "Unlimited seats, 500,000 events/month"
     estimatedMonthlyCost:
       low: 0
       mid: 16
-      high: 48
+      high: 66
   whenToUse:
     - You want real-time visibility into product events like signups, purchases, and milestones
     - You need a lightweight event tracker with push notifications to your team
-    - You want a clean dashboard to monitor key business metrics without complex analytics tools
+    - You want a clean dashboard to monitor key business metrics
   whenNotToUse:
     - You need full application error tracking with stack traces and source maps
     - You want uptime monitoring, log management, or infrastructure observability
-    - You need a replacement for a full analytics platform like Mixpanel or Amplitude
+    - You need high-volume event tracking (free tier is only 2,500 events/month)
   bestFor:
     - Indie developers and small teams wanting real-time product event awareness
-    - SaaS applications tracking key lifecycle events like signups, upgrades, and churn
-    - Projects that want a simple API for pushing events to a team-visible dashboard
+    - SaaS applications tracking key lifecycle events (signups, upgrades, churn)
+    - Projects wanting a simple API for pushing events to a team-visible dashboard
   limitations:
+    - Very small free tier (2,500 events/month is extremely limited for production)
     - Not a replacement for error tracking, uptime monitoring, or APM tools
-    - Free tier is limited to 1,000 events per month
-    - Less suitable for high-cardinality data or complex analytical queries
+    - Small company, single-founder product — limited official SDK coverage
   alternatives:
     - sentry
     - betterstack

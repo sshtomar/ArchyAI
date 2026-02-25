@@ -2,12 +2,12 @@
   name: Stripe
   tagline: The payments infrastructure for the internet.
   description: >-
-    Stripe is a comprehensive payments platform that provides APIs for accepting
-    payments, managing subscriptions, handling invoicing, and running a full
-    billing stack. It supports credit cards, ACH, SEPA, and dozens of local
-    payment methods globally. Stripe also offers Stripe Connect for marketplaces,
-    Stripe Billing for recurring revenue, and Stripe Tax for automated tax
-    calculation.
+    Stripe is the most comprehensive payments platform, providing APIs for
+    accepting payments, managing subscriptions, handling invoicing, and running
+    a full billing stack. Supports 135+ currencies in 47+ countries. Includes
+    Stripe Connect for marketplaces, Billing for subscriptions, Tax for
+    automated tax calculation, and Radar for ML-powered fraud detection.
+    You are NOT the merchant of record — you handle tax compliance yourself.
   websiteUrl: https://stripe.com
   docsUrl: https://docs.stripe.com
   category: payments
@@ -22,6 +22,9 @@
     - python
     - ruby
     - go
+    - java
+    - php
+    - dotnet
     - typescript
     - api
   pricing:
@@ -29,30 +32,33 @@
     tiers:
       - name: Standard
         price: "2.9% + $0.30 per transaction"
-        limits: "No monthly fees"
+        limits: "No monthly fees, no setup fees"
+      - name: International
+        price: "3.1% + $0.30 + 1.5% cross-border"
+        limits: "Total ~4.6% + $0.30 for international cards"
       - name: Custom
         price: Volume-based
-        limits: "Negotiated rates for high volume"
+        limits: "Available for $100K+/month volume, rates as low as 2.4% + $0.30"
     estimatedMonthlyCost:
       low: 0
       mid: 50
-      high: 5000
+      high: 500
   whenToUse:
     - You need a full-featured payment processing platform with global reach
     - You are building a marketplace or platform requiring Stripe Connect
     - You want the most extensive ecosystem of integrations and developer tools
   whenNotToUse:
-    - You sell digital products and want to avoid handling sales tax and VAT yourself
-    - You want a merchant of record to handle compliance, tax, and invoicing for you
-    - You only sell in markets where Stripe is not available
+    - You sell digital products and want someone else to handle sales tax and VAT
+    - You want a merchant of record to handle compliance and invoicing for you
+    - You want the simplest possible setup with no tax/compliance burden
   bestFor:
     - SaaS applications needing subscriptions, metered billing, and invoicing
-    - Marketplaces and platforms requiring multi-party payments
-    - Developer-focused teams that want extensive API capabilities and documentation
+    - Marketplaces and platforms requiring multi-party payments via Connect
+    - Developer teams wanting the most extensive API and SDK ecosystem
   limitations:
-    - You are responsible for sales tax, VAT, and compliance unless you add Stripe Tax
-    - Account holds and freezes can occur with limited recourse
-    - Transaction fees can add up significantly for high-volume, low-margin businesses
+    - You are responsible for sales tax/VAT/compliance (add Stripe Tax at 0.5%/txn for automation)
+    - International fees stack up (can exceed 4.5% total per transaction)
+    - Dispute fee is $15 per dispute + $15 counter fee ($30 total if contested)
   alternatives:
     - lemon-squeezy
     - paddle
@@ -65,11 +71,12 @@
   name: Lemon Squeezy
   tagline: Merchant of record for selling digital products and SaaS.
   description: >-
-    Lemon Squeezy is a merchant of record platform that handles payments, global
-    tax compliance, fraud prevention, and subscription management for digital
-    product sellers. As the merchant of record, Lemon Squeezy takes on the legal
-    responsibility for sales tax, VAT, and GST collection worldwide, simplifying
-    compliance for indie developers and small SaaS businesses.
+    Lemon Squeezy is a merchant of record platform handling payments, global
+    tax compliance, fraud prevention, and subscription management. As MoR, it
+    handles all sales tax, VAT, and GST collection worldwide. Acquired by
+    Stripe in July 2024 and being transitioned to Stripe Managed Payments.
+    Includes built-in affiliate program, email marketing (500 free subscribers),
+    license key management, and digital download delivery.
   websiteUrl: https://www.lemonsqueezy.com
   docsUrl: https://docs.lemonsqueezy.com
   category: payments
@@ -82,6 +89,7 @@
     - react
     - next.js
     - typescript
+    - laravel
     - api
     - tax-compliance
   pricing:
@@ -89,27 +97,27 @@
     tiers:
       - name: Standard
         price: "5% + $0.50 per transaction"
-        limits: "No monthly fees, all features included"
+        limits: "No monthly fees, all features included, +1.5% for international"
     estimatedMonthlyCost:
       low: 0
-      mid: 100
-      high: 2000
+      mid: 50
+      high: 500
   whenToUse:
     - You sell digital products or SaaS and want someone else to handle global tax compliance
-    - You are an indie developer or small team and want to avoid setting up a tax entity
-    - You want a simple, all-in-one platform for selling licenses, subscriptions, and downloads
+    - You are an indie developer or small team wanting to avoid setting up a tax entity
+    - You want built-in license keys, digital downloads, and affiliate program
   whenNotToUse:
-    - You need full control over your payment processing and billing logic
     - Your transaction volume is high enough that the 5% fee significantly impacts margins
+    - You need full control over payment processing and billing logic
     - You need a payment platform for physical goods or marketplace use cases
   bestFor:
     - Indie developers selling SaaS, courses, or digital downloads
     - Small teams that want global tax compliance without any setup
     - Projects that need license key generation and software distribution built in
   limitations:
-    - Higher transaction fees (5% + $0.50) compared to Stripe or Paddle
-    - Less customizable checkout and billing flows compared to Stripe
-    - Fewer payment method options and geographic coverage than larger platforms
+    - Higher transaction fees (5% + $0.50) compared to Stripe (2.9% + $0.30)
+    - Payout delays (~2 weeks to clear, then 1-5 business days for bank transfer)
+    - Being transitioned to Stripe Managed Payments — future uncertain
   alternatives:
     - stripe
     - paddle
@@ -122,11 +130,11 @@
   name: Paddle
   tagline: Complete payments, tax, and subscription infrastructure as merchant of record.
   description: >-
-    Paddle is a merchant of record platform that handles payments, subscription
-    billing, global tax compliance, and fraud protection for SaaS companies. It
-    manages sales tax, VAT, and GST in every country, issues invoices on your
-    behalf, and remits taxes automatically. Paddle Billing provides a complete
-    subscription management system with proration, dunning, and revenue recovery.
+    Paddle is a merchant of record platform handling payments, subscription
+    billing, global tax compliance in 200+ countries, and fraud protection for
+    SaaS companies. Issues invoices on your behalf, remits taxes automatically,
+    and absorbs chargeback costs. Includes revenue recovery/dunning, analytics,
+    and an MCP server for AI agent integration.
   websiteUrl: https://www.paddle.com
   docsUrl: https://developer.paddle.com
   category: payments
@@ -140,37 +148,40 @@
     - next.js
     - node
     - python
+    - php
+    - go
+    - laravel
     - typescript
     - api
   pricing:
     model: usage-based
     tiers:
       - name: Standard
-        price: "5% + $0.50 per transaction"
-        limits: "All features included, no monthly fee"
+        price: "5% + $0.50 per checkout transaction"
+        limits: "No monthly fee, all features included"
       - name: Custom
         price: Volume-based
-        limits: "Negotiated rates for established businesses"
+        limits: "Negotiated rates for high-volume merchants"
     estimatedMonthlyCost:
       low: 0
       mid: 150
-      high: 5000
+      high: 500
   whenToUse:
-    - You are a SaaS company that needs a merchant of record with mature billing features
-    - You want automatic global sales tax, VAT, and GST handling without Stripe Tax add-ons
-    - You need revenue recovery, dunning, and subscription analytics built in
+    - You are a SaaS company needing a merchant of record with mature billing features
+    - You want automatic global sales tax/VAT/GST handling in 200+ countries
+    - You need chargeback protection included (Paddle absorbs chargeback costs)
   whenNotToUse:
     - You sell physical goods or run a marketplace requiring multi-party payments
-    - You want the lowest possible transaction fees and will handle tax compliance yourself
-    - You need highly customizable checkout flows and direct payment processor control
+    - You want the lowest possible transaction fees and will handle tax yourself
+    - You need highly customizable checkout flows and direct processor control
   bestFor:
-    - B2B and B2C SaaS companies needing a complete billing and tax solution
+    - B2B and B2C SaaS companies needing complete billing and tax solution
     - Companies selling globally that want to offload tax compliance entirely
-    - Businesses that want built-in revenue recovery and churn prevention tools
+    - Businesses wanting built-in revenue recovery, dunning, and chargeback coverage
   limitations:
     - Higher per-transaction fees compared to using Stripe directly
-    - Less flexibility in checkout customization compared to Stripe
-    - Payout schedules can be slower since Paddle collects and remits funds as the merchant of record
+    - Digital products and SaaS only — physical goods not supported
+    - Approval required before going live; payout schedules can be slower as MoR
   alternatives:
     - stripe
     - lemon-squeezy
